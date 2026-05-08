@@ -1,0 +1,216 @@
+/* Google Font (optional but recommended) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+  color: #333;
+}
+
+/* Shared Glass Card */
+.progress-tracker,
+.task-form,
+.task-List {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px auto;
+  width: 90%;
+  max-width: 650px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Progress Tracker */
+.progress-tracker {
+  text-align: center;
+  color: white;
+}
+
+.progress-tracker h2 {
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.progress-tracker p {
+  opacity: 0.8;
+  font-size: 14px;
+}
+
+/* Task Form */
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Input section */
+#inp {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#inp input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.8);
+  transition: 0.3s;
+}
+
+#inp input:focus {
+  box-shadow: 0 0 0 2px #667eea;
+}
+
+/* Add button */
+#inp button {
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #36d1dc, #5b86e5);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#inp button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* Dropdowns */
+#btns {
+  display: flex;
+  gap: 10px;
+}
+
+#btns select {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.8);
+  cursor: pointer;
+}
+
+/* Task List */
+.task-List {
+  list-style: none;
+}
+
+/* Each task */
+.task-List li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.85);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Hover effect */
+.task-List li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* Completed */
+.task-List li.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Text styling */
+.task-List span {
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.task-List small {
+  display: block;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* Buttons */
+.task-List button {
+  margin-left: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 12px;
+}
+
+/* Complete button */
+.task-List button:first-child {
+  background: #00c853;
+  color: white;
+}
+
+.task-List button:first-child:hover {
+  background: #00b248;
+  transform: scale(1.05);
+}
+
+/* Delete button */
+.task-List button:last-child {
+  background: #ff5252;
+  color: white;
+}
+
+.task-List button:last-child:hover {
+  background: #e04848;
+  transform: scale(1.05);
+}
+
+/* Priority indicators (NEW FEATURE) */
+.task-List li::left-border {
+  content: "";
+}
+
+.task-List li[data-priority="high"] {
+  border-left: 5px solid #ff5252;
+}
+
+.task-List li[data-priority="medium"] {
+  border-left: 5px solid #ffca28;
+}
+
+.task-List li[data-priority="low"] {
+  border-left: 5px solid #00c853;
+}
+
+/* Smooth fade-in animation */
+.task-List li {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
